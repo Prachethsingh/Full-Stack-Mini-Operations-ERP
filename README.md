@@ -246,9 +246,3 @@ python -m pytest tests/ -v
 4. **CHECK constraints** — Database enforces non-negative stock as a last line of defense
 5. **Service layer** — Business logic separated from routes for testability
 6. **Hybrid properties** — Available qty and shortage computed in real-time, not cached
-
----
-
-## License
-
-MIT
