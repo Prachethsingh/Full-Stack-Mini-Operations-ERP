@@ -8,8 +8,7 @@ Duplicate receipt is prevented by status check.
 
 import uuid
 from datetime import datetime, timezone
-from sqlalchemy import String, Integer, ForeignKey, DateTime
-from sqlalchemy.dialects.postgresql import UUID
+from sqlalchemy import String, Integer, ForeignKey, DateTime, UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.database import Base
 

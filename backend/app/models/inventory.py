@@ -5,8 +5,7 @@ available_qty is a hybrid property: physical_qty - reserved_qty.
 """
 
 import uuid
-from sqlalchemy import String, Integer, ForeignKey, CheckConstraint, UniqueConstraint
-from sqlalchemy.dialects.postgresql import UUID
+from sqlalchemy import String, Integer, ForeignKey, CheckConstraint, UniqueConstraint, UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy.ext.hybrid import hybrid_property
 from app.database import Base

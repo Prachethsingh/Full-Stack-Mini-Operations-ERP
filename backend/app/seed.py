@@ -15,10 +15,10 @@ from app.models.inventory import Inventory
 
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
-# Fixed UUIDs for reproducible seeding
-ADMIN_ID = uuid.UUID("00000000-0000-0000-0000-000000000001")
-OPS_ID = uuid.UUID("00000000-0000-0000-0000-000000000002")
-SALES_ID = uuid.UUID("00000000-0000-0000-0000-000000000003")
+# Fixed UUIDs for reproducible seeding (using letters to prevent SQLite numeric affinity issues)
+ADMIN_ID = uuid.UUID("11111111-1111-1111-1111-11111111111a")
+OPS_ID = uuid.UUID("22222222-2222-2222-2222-22222222222b")
+SALES_ID = uuid.UUID("33333333-3333-3333-3333-33333333333c")
 
 
 SEED_USERS = [
@@ -138,4 +138,4 @@ async def seed_database(db: AsyncSession) -> None:
         db.add(inv)
 
     await db.commit()
-    print("✅ Database seeded with demo data")
+    print("[+] Database seeded with demo data")

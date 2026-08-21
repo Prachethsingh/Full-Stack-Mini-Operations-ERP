@@ -108,11 +108,33 @@ async def receive_transfer(
             detail=f"Cannot receive transfer in status '{transfer.status}'. Must be 'Dispatched'.",
         )
 
-    # Get or create destination inventory
+    # Find the TRANSFER_OUT transaction to determine the batch of the transferred stock
+    from app.models.inventory_transaction import InventoryTransaction
+    txn_result = await db.execute(
+        select(InventoryTransaction)
+        .where(
+            InventoryTransaction.reference_type == "TRANSFER",
+            InventoryTransaction.reference_id == str(transfer.id),
+            InventoryTransaction.txn_type == "TRANSFER_OUT",
+        )
+    )
+    out_txn = txn_result.scalar_one_or_none()
+    
+    batch = "DEFAULT"
+    if out_txn:
+        inv_result = await db.execute(
+            select(Inventory).where(Inventory.id == out_txn.inventory_id)
+        )
+        source_inv = inv_result.scalar_one_or_none()
+        if source_inv:
+            batch = source_inv.batch
+
+    # Get or create destination inventory with the same batch
     dest_inv = await get_or_create_inventory(
         db=db,
         item_id=transfer.item_id,
         location_id=transfer.dest_location_id,
+        batch=batch,
     )
 
     # Lock the destination inventory row
