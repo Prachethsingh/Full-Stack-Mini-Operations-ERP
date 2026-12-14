@@ -1,9 +1,17 @@
 # Mini Operations ERP
 
-**Live demo:** https://mini-operations-erp-nine.vercel.app — animated 3D warehouse UI, sample data in the browser, one-click demo sign-in (no backend needed for the demo; full stack runs via Docker below).
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-mini--operations--erp--nine.vercel.app-emerald?style=for-the-badge&logo=vercel)](https://mini-operations-erp-nine.vercel.app)
+[![GitHub Repo](https://img.shields.io/badge/GitHub-Prachethsingh%2FFull--Stack--Mini--Operations--ERP-blue?style=for-the-badge&logo=github)](https://github.com/Prachethsingh/Full-Stack-Mini-Operations-ERP)
+[![React](https://img.shields.io/badge/React-18-61dafb?style=for-the-badge&logo=react)](https://react.dev/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-Python%203.12-009688?style=for-the-badge&logo=fastapi)](https://fastapi.tiangolo.com/)
+[![Three.js](https://img.shields.io/badge/Three.js-3D%20UI-000000?style=for-the-badge&logo=threedotjs)](https://threejs.org/)
 
-A production-oriented full-stack Operations ERP covering the flow:  
+A production-oriented full-stack Operations ERP covering the flow:
 **Inventory → Work Order → Stock Check → Internal Transfer / Shortage → Customer Reservation**
+
+![Inventory page with animated 3D warehouse conveyor](docs/images/inventory.jpg)
+
+![Login page with 3D warehouse backdrop](docs/images/login.jpg)
 
 ---
 
@@ -12,12 +20,38 @@ A production-oriented full-stack Operations ERP covering the flow:
 | Layer | Technology |
 |-------|------------|
 | Frontend | React 18 + TypeScript + Vite |
+| 3D / Animation | Three.js (warehouse conveyor scene), CSS transitions |
 | Backend | FastAPI (Python 3.12) |
 | Database | PostgreSQL 16 |
 | Authentication | JWT (HS256) |
 | Container | Docker + Docker Compose |
 | CI/CD | GitHub Actions |
-| Styling | Bauhaus geometric + Glassmorphism CSS |
+| Styling | Warm paper design system — cream, sage, terracotta; Fraunces + Public Sans |
+
+---
+
+## Interface
+
+The UI is a living, animated surface rather than a static admin template:
+
+- **3D warehouse scene (Three.js)** — shelf units stacked with crates and a conveyor loop carrying boxes continuously past the four stage signposts (Inventory → Work Orders → Transfers → Customer Orders), with dust motes, warm lighting, camera drift and mouse parallax. Full-height behind the login, hero band on every app page. Pauses when the tab is hidden and respects `prefers-reduced-motion`.
+- **Animation layer** — staggered page/card/table entrances, animated count-up stat numbers, hover lift/tilt, button press physics, spring modals, pulsing status badges.
+- **Design system** — cream paper with dotted texture, ink borders, hard offset shadows, sage + terracotta accents, serif display headings. No glassmorphism, no gradients.
+
+---
+
+## Live Demo (no backend needed)
+
+**https://mini-operations-erp-nine.vercel.app** — one-click demo sign-in, sample data runs entirely in the browser, changes reset on reload.
+
+Demo mode is built into the frontend: with `VITE_DEMO_MODE=true`, the API client answers from a seeded in-memory store instead of calling the backend. Mutations really mutate (transfer receipt moves stock, order creation reserves stock, cancelling releases it). Run it locally:
+
+```bash
+cd frontend
+VITE_DEMO_MODE=true npm run dev
+```
+
+The Vercel deployment uses root directory `frontend` with `VITE_DEMO_MODE=true` and auto-deploys from `main`. The full stack (FastAPI + PostgreSQL) runs via Docker below.
 
 ---
 
@@ -83,11 +117,11 @@ mini-operations-erp/
     ├── package.json
     └── src/
         ├── App.tsx
-        ├── api/                # Axios client
+        ├── api/                # Axios client + demo-mode store (demo.ts)
         ├── contexts/           # Auth context
-        ├── components/         # Reusable UI
+        ├── components/         # Reusable UI incl. WarehouseScene (Three.js)
         ├── pages/              # Screen components
-        └── styles/             # Bauhaus + Glass CSS
+        └── styles/             # Warm paper design system
 ```
 
 ---
