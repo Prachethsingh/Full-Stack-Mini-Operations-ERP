@@ -1,10 +1,10 @@
 /**
- * GlassCard — Reusable glassmorphism card component.
- * Wraps children in a styled container using the Bauhaus design system.
+ * GlassCard — kept under its original name/API, now renders the warm
+ * paper card style (cream card, ink border, hard offset shadow).
  *
  * Variants:
- *  - "default"  → .glass-card (subtle frosted glass)
- *  - "strong"   → .glass-card-strong (heavier frosted glass)
+ *  - "default"  → .paper-card
+ *  - "strong"   → .paper-card-strong (solid ink offset shadow)
  *
  * Optionally accepts extra CSS classes (e.g. "stat-card red").
  */
@@ -26,7 +26,7 @@ export default function GlassCard({
   onClick,
   style,
 }: GlassCardProps) {
-  const baseClass = variant === 'strong' ? 'glass-card-strong' : 'glass-card';
+  const baseClass = variant === 'strong' ? 'paper-card-strong' : 'paper-card';
 
   return (
     <div

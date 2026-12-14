@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import api from '../api/client';
+import AnimatedNumber from '../components/AnimatedNumber';
 import Modal from '../components/Modal';
 import { Plus, Package, RefreshCw } from 'lucide-react';
 
@@ -95,28 +96,28 @@ export default function InventoryPage() {
 
       {/* Stats */}
       <div className="stats-grid">
-        <div className="glass-card stat-card red">
+        <div className="paper-card stat-card red">
           <div className="stat-label">Total Physical</div>
-          <div className="stat-value">{totalPhysical.toLocaleString()}</div>
+          <div className="stat-value"><AnimatedNumber value={totalPhysical} /></div>
         </div>
-        <div className="glass-card stat-card teal">
+        <div className="paper-card stat-card teal">
           <div className="stat-label">Available</div>
-          <div className="stat-value">{totalAvailable.toLocaleString()}</div>
+          <div className="stat-value"><AnimatedNumber value={totalAvailable} /></div>
         </div>
-        <div className="glass-card stat-card amber">
+        <div className="paper-card stat-card amber">
           <div className="stat-label">Reserved</div>
-          <div className="stat-value">{totalReserved.toLocaleString()}</div>
+          <div className="stat-value"><AnimatedNumber value={totalReserved} /></div>
         </div>
-        <div className="glass-card stat-card blue">
+        <div className="paper-card stat-card blue">
           <div className="stat-label">Unique Items</div>
-          <div className="stat-value">{uniqueItems}</div>
+          <div className="stat-value"><AnimatedNumber value={uniqueItems} /></div>
         </div>
       </div>
 
       {error && <div className="toast error" onClick={() => setError('')}>{error}</div>}
 
       {/* Data Table */}
-      <div className="glass-card">
+      <div className="paper-card">
         {loading ? (
           <div className="loading-spinner"><div className="spinner" /></div>
         ) : inventory.length === 0 ? (
@@ -144,7 +145,7 @@ export default function InventoryPage() {
                 {inventory.map(inv => (
                   <tr key={inv.id}>
                     <td style={{ fontWeight: 600, color: 'var(--color-text)' }}>{inv.item_name}</td>
-                    <td><code style={{ background: 'rgba(255,255,255,0.05)', padding: '2px 6px', borderRadius: 4, fontSize: 'var(--font-size-xs)' }}>{inv.item_sku}</code></td>
+                    <td><code style={{ background: 'var(--paper-deep)', border: '1px solid var(--line)', padding: '2px 6px', borderRadius: 4, fontSize: 'var(--font-size-xs)' }}>{inv.item_sku}</code></td>
                     <td>{inv.item_category}</td>
                     <td>
                       <span style={{ fontWeight: 500 }}>{inv.location_name}</span>

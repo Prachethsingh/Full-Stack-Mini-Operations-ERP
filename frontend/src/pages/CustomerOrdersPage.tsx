@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import api from '../api/client';
+import AnimatedNumber from '../components/AnimatedNumber';
 import Modal from '../components/Modal';
 import { Plus, ShoppingCart, RefreshCw, XCircle } from 'lucide-react';
 
@@ -110,27 +111,27 @@ export default function CustomerOrdersPage() {
       </div>
 
       <div className="stats-grid">
-        <div className="glass-card stat-card red">
+        <div className="paper-card stat-card red">
           <div className="stat-label">Total Orders</div>
-          <div className="stat-value">{orders.length}</div>
+          <div className="stat-value"><AnimatedNumber value={orders.length} /></div>
         </div>
-        <div className="glass-card stat-card teal">
+        <div className="paper-card stat-card teal">
           <div className="stat-label">Confirmed</div>
-          <div className="stat-value">{orders.filter(o => o.status === 'Confirmed').length}</div>
+          <div className="stat-value"><AnimatedNumber value={orders.filter(o => o.status === 'Confirmed').length} /></div>
         </div>
-        <div className="glass-card stat-card blue">
+        <div className="paper-card stat-card blue">
           <div className="stat-label">Pending</div>
-          <div className="stat-value">{orders.filter(o => o.status === 'Pending').length}</div>
+          <div className="stat-value"><AnimatedNumber value={orders.filter(o => o.status === 'Pending').length} /></div>
         </div>
-        <div className="glass-card stat-card amber">
+        <div className="paper-card stat-card amber">
           <div className="stat-label">Cancelled</div>
-          <div className="stat-value">{orders.filter(o => o.status === 'Cancelled').length}</div>
+          <div className="stat-value"><AnimatedNumber value={orders.filter(o => o.status === 'Cancelled').length} /></div>
         </div>
       </div>
 
       {error && <div className="toast error" onClick={() => setError('')}>{error}</div>}
 
-      <div className="glass-card">
+      <div className="paper-card">
         {loading ? (
           <div className="loading-spinner"><div className="spinner" /></div>
         ) : orders.length === 0 ? (
@@ -157,7 +158,7 @@ export default function CustomerOrdersPage() {
                 {orders.map(order => (
                   <React.Fragment key={order.id}>
                     <tr onClick={() => setExpandedOrder(expandedOrder === order.id ? null : order.id)} style={{ cursor: 'pointer' }}>
-                      <td><code style={{ background: 'rgba(255,255,255,0.05)', padding: '2px 6px', borderRadius: 4, fontSize: 'var(--font-size-xs)' }}>{order.id.slice(0, 8)}</code></td>
+                      <td><code style={{ background: 'var(--paper-deep)', border: '1px solid var(--line)', padding: '2px 6px', borderRadius: 4, fontSize: 'var(--font-size-xs)' }}>{order.id.slice(0, 8)}</code></td>
                       <td style={{ fontWeight: 600, color: 'var(--color-text)' }}>{order.customer_name}</td>
                       <td>{order.created_by_name}</td>
                       <td>{order.lines.length} item{order.lines.length !== 1 ? 's' : ''}</td>
@@ -175,7 +176,7 @@ export default function CustomerOrdersPage() {
                     </tr>
                     {expandedOrder === order.id && (
                       <tr>
-                        <td colSpan={7} style={{ padding: 'var(--space-4) var(--space-8)', background: 'rgba(255,255,255,0.02)' }}>
+                        <td colSpan={7} style={{ padding: 'var(--space-4) var(--space-8)', background: 'var(--paper)' }}>
                           <div style={{ fontSize: 'var(--font-size-sm)', fontWeight: 700, marginBottom: 'var(--space-3)', textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--color-text-muted)' }}>
                             Order Lines
                           </div>
@@ -229,7 +230,7 @@ export default function CustomerOrdersPage() {
             <input className="form-input" value={form.customer_name} onChange={e => setForm(f => ({ ...f, customer_name: e.target.value }))} placeholder="Enter customer name" required />
           </div>
 
-          <div style={{ borderTop: 'var(--glass-border)', paddingTop: 'var(--space-4)', marginTop: 'var(--space-4)' }}>
+          <div style={{ borderTop: '1.5px dashed var(--line)', paddingTop: 'var(--space-4)', marginTop: 'var(--space-4)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 'var(--space-3)' }}>
               <label className="form-label" style={{ margin: 0 }}>Order Lines</label>
               <button type="button" className="btn btn-ghost btn-sm" onClick={addLine}>+ Add Line</button>

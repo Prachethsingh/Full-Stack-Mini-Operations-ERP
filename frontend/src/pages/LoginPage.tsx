@@ -1,6 +1,9 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
+const WarehouseScene = React.lazy(() => import('../components/WarehouseScene'));
+
+const flowSteps = ['Inventory', 'Work Orders', 'Transfers', 'Customer Orders'];
 
 export default function LoginPage() {
   const { login } = useAuth();
@@ -31,85 +34,101 @@ export default function LoginPage() {
 
   return (
     <div className="login-page">
-      {/* Bauhaus background */}
-      <div className="bauhaus-bg">
-        <div className="bauhaus-shape-1" />
-        <div className="bauhaus-shape-2" />
-        <div className="bauhaus-shape-3" />
-      </div>
-
-      <div className="login-card glass-card-strong">
-        <div className="login-logo">
-          <div className="login-logo-icon">E</div>
-          <h1 className="login-title">Mini Operations ERP</h1>
-          <p className="login-subtitle">Sign in to your account</p>
-        </div>
-
-        {error && <div className="login-error">{error}</div>}
-
-        <form onSubmit={handleSubmit}>
-          <div className="form-group">
-            <label className="form-label" htmlFor="email">Email</label>
-            <input
-              id="email"
-              type="email"
-              className="form-input"
-              placeholder="admin@erp.local"
-              value={email}
-              onChange={e => setEmail(e.target.value)}
-              required
-            />
-          </div>
-          <div className="form-group">
-            <label className="form-label" htmlFor="password">Password</label>
-            <input
-              id="password"
-              type="password"
-              className="form-input"
-              placeholder="••••••••"
-              value={password}
-              onChange={e => setPassword(e.target.value)}
-              required
-            />
-          </div>
-          <button
-            type="submit"
-            className="btn btn-primary login-btn"
-            disabled={loading}
-          >
-            {loading ? 'Signing in...' : 'Sign In'}
-          </button>
-        </form>
-
-        <div style={{ marginTop: 'var(--space-6)', paddingTop: 'var(--space-4)', borderTop: 'var(--glass-border)' }}>
-          <p style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-text-muted)', marginBottom: 'var(--space-3)', textTransform: 'uppercase', letterSpacing: '0.06em', fontWeight: 600 }}>
-            Quick Login
+      {/* Living 3D warehouse backdrop */}
+      <section className="login-scene-side">
+        <React.Suspense fallback={null}><WarehouseScene variant="backdrop" /></React.Suspense>
+        <div className="login-scene-copy">
+          <h2 className="login-scene-title">
+            Stock in.<br />
+            Work orders <em>out.</em>
+          </h2>
+          <p className="login-scene-sub">
+            One small floor for the whole operation — what is on the shelf,
+            what is being made, what is moving, and what the customer reserved.
           </p>
-          <div style={{ display: 'flex', gap: 'var(--space-2)', flexWrap: 'wrap' }}>
-            <button
-              type="button"
-              className="btn btn-ghost btn-sm"
-              onClick={() => quickLogin({ email: 'admin@erp.local', password: 'Admin@12345' })}
-            >
-              Admin
-            </button>
-            <button
-              type="button"
-              className="btn btn-ghost btn-sm"
-              onClick={() => quickLogin({ email: 'ops@erp.local', password: 'Ops@12345' })}
-            >
-              Operations
-            </button>
-            <button
-              type="button"
-              className="btn btn-ghost btn-sm"
-              onClick={() => quickLogin({ email: 'sales@erp.local', password: 'Sales@12345' })}
-            >
-              Sales
-            </button>
+          <div className="login-flow">
+            {flowSteps.map((step, i) => (
+              <React.Fragment key={step}>
+                {i > 0 && <span className="flow-arrow">→</span>}
+                <span className="flow-chip">{step}</span>
+              </React.Fragment>
+            ))}
           </div>
         </div>
-      </div>
+      </section>
+
+      <section className="login-form-side">
+        <div className="login-card paper-card-strong">
+          <div className="login-logo">
+            <div className="login-logo-icon">E</div>
+            <h1 className="login-title">Mini Operations ERP</h1>
+            <p className="login-subtitle">Sign in to your account</p>
+          </div>
+
+          {error && <div className="login-error">{error}</div>}
+
+          <form onSubmit={handleSubmit}>
+            <div className="form-group">
+              <label className="form-label" htmlFor="email">Email</label>
+              <input
+                id="email"
+                type="email"
+                className="form-input"
+                placeholder="admin@erp.local"
+                value={email}
+                onChange={e => setEmail(e.target.value)}
+                required
+              />
+            </div>
+            <div className="form-group">
+              <label className="form-label" htmlFor="password">Password</label>
+              <input
+                id="password"
+                type="password"
+                className="form-input"
+                placeholder="••••••••"
+                value={password}
+                onChange={e => setPassword(e.target.value)}
+                required
+              />
+            </div>
+            <button
+              type="submit"
+              className="btn btn-primary login-btn"
+              disabled={loading}
+            >
+              {loading ? 'Signing in...' : 'Sign In'}
+            </button>
+          </form>
+
+          <div className="login-quick">
+            <p className="login-quick-label">Quick Login</p>
+            <div className="login-quick-row">
+              <button
+                type="button"
+                className="btn btn-ghost btn-sm"
+                onClick={() => quickLogin({ email: 'admin@erp.local', password: 'Admin@12345' })}
+              >
+                Admin
+              </button>
+              <button
+                type="button"
+                className="btn btn-ghost btn-sm"
+                onClick={() => quickLogin({ email: 'ops@erp.local', password: 'Ops@12345' })}
+              >
+                Operations
+              </button>
+              <button
+                type="button"
+                className="btn btn-ghost btn-sm"
+                onClick={() => quickLogin({ email: 'sales@erp.local', password: 'Sales@12345' })}
+              >
+                Sales
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
+const WarehouseScene = React.lazy(() => import('./WarehouseScene'));
 import {
   Package, ClipboardList, ArrowLeftRight, ShoppingCart,
   LogOut, Menu, X
@@ -16,6 +17,8 @@ const navItems = [
   { path: '/transfers', label: 'Transfers', icon: ArrowLeftRight, roles: ['admin', 'operations', 'sales'] },
   { path: '/orders', label: 'Customer Orders', icon: ShoppingCart, roles: ['admin', 'sales'] },
 ];
+
+const flowSteps = ['Inventory', 'Work Orders', 'Transfers', 'Customer Orders'];
 
 export default function Layout({ children }: LayoutProps) {
   const { user, logout } = useAuth();
@@ -43,17 +46,11 @@ export default function Layout({ children }: LayoutProps) {
 
   return (
     <>
-      {/* Bauhaus background shapes */}
-      <div className="bauhaus-bg">
-        <div className="bauhaus-shape-1" />
-        <div className="bauhaus-shape-2" />
-        <div className="bauhaus-shape-3" />
-      </div>
-
       {/* Mobile menu toggle */}
       <button
         className="mobile-menu-toggle"
         onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+        aria-label="Toggle menu"
       >
         {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
       </button>
@@ -96,7 +93,22 @@ export default function Layout({ children }: LayoutProps) {
 
         {/* Main content */}
         <main className="main-content">
-          {children}
+          {/* Living warehouse hero band */}
+          <div className="hero-band">
+            <React.Suspense fallback={null}><WarehouseScene variant="band" /></React.Suspense>
+            <div className="hero-band-caption">
+              {flowSteps.map((step, i) => (
+                <React.Fragment key={step}>
+                  {i > 0 && <span className="flow-arrow">→</span>}
+                  <span className="flow-chip">{step}</span>
+                </React.Fragment>
+              ))}
+            </div>
+          </div>
+
+          <div className="page-enter" key={location.pathname}>
+            {children}
+          </div>
         </main>
       </div>
     </>

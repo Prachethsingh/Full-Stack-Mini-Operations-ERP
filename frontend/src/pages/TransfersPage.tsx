@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import api from '../api/client';
+import AnimatedNumber from '../components/AnimatedNumber';
 import Modal from '../components/Modal';
 import { Plus, ArrowLeftRight, RefreshCw, ArrowRight } from 'lucide-react';
 
@@ -101,27 +102,27 @@ export default function TransfersPage() {
       </div>
 
       <div className="stats-grid">
-        <div className="glass-card stat-card blue">
+        <div className="paper-card stat-card blue">
           <div className="stat-label">Requested</div>
-          <div className="stat-value">{transfers.filter(t => t.status === 'Requested').length}</div>
+          <div className="stat-value"><AnimatedNumber value={transfers.filter(t => t.status === 'Requested').length} /></div>
         </div>
-        <div className="glass-card stat-card amber">
+        <div className="paper-card stat-card amber">
           <div className="stat-label">Dispatched</div>
-          <div className="stat-value">{transfers.filter(t => t.status === 'Dispatched').length}</div>
+          <div className="stat-value"><AnimatedNumber value={transfers.filter(t => t.status === 'Dispatched').length} /></div>
         </div>
-        <div className="glass-card stat-card teal">
+        <div className="paper-card stat-card teal">
           <div className="stat-label">Received</div>
-          <div className="stat-value">{transfers.filter(t => t.status === 'Received').length}</div>
+          <div className="stat-value"><AnimatedNumber value={transfers.filter(t => t.status === 'Received').length} /></div>
         </div>
-        <div className="glass-card stat-card red">
+        <div className="paper-card stat-card red">
           <div className="stat-label">Total Transfers</div>
-          <div className="stat-value">{transfers.length}</div>
+          <div className="stat-value"><AnimatedNumber value={transfers.length} /></div>
         </div>
       </div>
 
       {error && <div className="toast error" onClick={() => setError('')}>{error}</div>}
 
-      <div className="glass-card">
+      <div className="paper-card">
         {loading ? (
           <div className="loading-spinner"><div className="spinner" /></div>
         ) : transfers.length === 0 ? (
@@ -148,7 +149,7 @@ export default function TransfersPage() {
               <tbody>
                 {transfers.map(t => (
                   <tr key={t.id}>
-                    <td><code style={{ background: 'rgba(255,255,255,0.05)', padding: '2px 6px', borderRadius: 4, fontSize: 'var(--font-size-xs)' }}>{t.id.slice(0, 8)}</code></td>
+                    <td><code style={{ background: 'var(--paper-deep)', border: '1px solid var(--line)', padding: '2px 6px', borderRadius: 4, fontSize: 'var(--font-size-xs)' }}>{t.id.slice(0, 8)}</code></td>
                     <td>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                         <span style={{ fontWeight: 500 }}>{t.source_location_name}</span>
