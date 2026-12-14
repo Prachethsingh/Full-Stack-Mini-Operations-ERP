@@ -1188,3 +1188,35 @@ input, select, textarea { font-family: inherit; }
     scroll-behavior: auto;
   }
 }
+
+/* ── Demo mode markers (only rendered in VITE_DEMO_MODE builds) ── */
+.demo-note {
+  background: var(--amber-soft);
+  border: 1.5px solid var(--ink);
+  border-radius: 10px 14px 10px 14px;
+  box-shadow: 2px 2px 0 var(--ink);
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+  line-height: 1.45;
+  padding: 10px 14px;
+  margin: 0 0 16px;
+}
+
+.demo-chip-row {
+  padding: 0 var(--space-5);
+  margin-top: auto;
+}
+
+.demo-chip {
+  display: inline-block;
+  background: var(--amber-soft);
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  box-shadow: 2px 2px 0 var(--ink);
+  color: var(--ink-soft);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  padding: 3px 10px;
+  text-transform: uppercase;
+}

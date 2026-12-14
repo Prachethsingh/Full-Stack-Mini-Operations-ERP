@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { DEMO_MODE, demoAdapter } from './demo';
 
 // Empty string fallback ensures requests use the Vite dev proxy (/api → backend:8000)
 // Set VITE_API_URL explicitly in production or when bypassing the proxy
@@ -9,6 +10,9 @@ const api = axios.create({
   headers: {
     'Content-Type': 'application/json',
   },
+  // Demo builds (VITE_DEMO_MODE=true) answer from the in-memory store in
+  // demo.ts; normal builds talk to the real backend, unchanged.
+  ...(DEMO_MODE ? { adapter: demoAdapter } : {}),
 });
 
 // Request interceptor — attach JWT token

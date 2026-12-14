@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
+import { DEMO_MODE } from '../api/demo';
 const WarehouseScene = React.lazy(() => import('./WarehouseScene'));
 import {
   Package, ClipboardList, ArrowLeftRight, ShoppingCart,
@@ -78,6 +79,12 @@ export default function Layout({ children }: LayoutProps) {
               </button>
             ))}
           </nav>
+
+          {DEMO_MODE && (
+            <div className="demo-chip-row">
+              <span className="demo-chip">Demo data — sample records</span>
+            </div>
+          )}
 
           <div className="sidebar-user">
             <div className="sidebar-user-avatar">{initials}</div>

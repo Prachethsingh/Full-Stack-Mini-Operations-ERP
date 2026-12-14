@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
+import { DEMO_MODE } from '../api/demo';
 const WarehouseScene = React.lazy(() => import('../components/WarehouseScene'));
 
 const flowSteps = ['Inventory', 'Work Orders', 'Transfers', 'Customer Orders'];
@@ -8,8 +9,8 @@ const flowSteps = ['Inventory', 'Work Orders', 'Transfers', 'Customer Orders'];
 export default function LoginPage() {
   const { login } = useAuth();
   const navigate = useNavigate();
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [email, setEmail] = useState(DEMO_MODE ? 'admin@erp.local' : '');
+  const [password, setPassword] = useState(DEMO_MODE ? 'Admin@12345' : '');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -66,6 +67,13 @@ export default function LoginPage() {
           </div>
 
           {error && <div className="login-error">{error}</div>}
+
+          {DEMO_MODE && (
+            <p className="demo-note">
+              Live demo — sample data, no backend. Credentials are prefilled,
+              just click Sign In.
+            </p>
+          )}
 
           <form onSubmit={handleSubmit}>
             <div className="form-group">
