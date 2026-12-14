@@ -1,5 +1,7 @@
 # Mini Operations ERP
 
+**Live demo:** https://mini-operations-erp-nine.vercel.app — animated 3D warehouse UI, sample data in the browser, one-click demo sign-in (no backend needed for the demo; full stack runs via Docker below).
+
 A production-oriented full-stack Operations ERP covering the flow:  
 **Inventory → Work Order → Stock Check → Internal Transfer / Shortage → Customer Reservation**
 
